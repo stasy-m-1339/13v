@@ -1,0 +1,63 @@
+/* Full-bleed painted portraits */
+#board .tactical-hex:is(.player,.enemy){--hue:#64e0f5;--ink:#102e40;isolation:isolate;font-family:Manrope,sans-serif}
+#board .tactical-hex.enemy{--hue:#ffa794;--ink:#421f33}
+#board .tactical-hex.can-attack{--hue:#ff7458;--ink:#762923}
+#board .tactical-hex.can-heal{--hue:#8bffb9;--ink:#0d4d3a}
+#board .tactical-hex.is-current{--hue:#ffdf82;--ink:#623f19}
+#board button.tactical-hex img.hex-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border:0;box-shadow:none;border-radius:0;background:none;pointer-events:none;mask:none;transform:none;opacity:1;z-index:0}
+#board button.tactical-hex:is(.player,.enemy):after{content:'';position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0;z-index:1;background:linear-gradient(0deg,var(--ink) 3%,#05111ef5 19%,#05111ea8 34%,transparent 50%),linear-gradient(90deg,color-mix(in srgb,var(--hue) 40%,transparent),transparent 18% 82%,color-mix(in srgb,var(--hue) 40%,transparent))}
+#board .tactical-hex:is(.is-current,.can-attack,.can-heal) img.hex-art{filter:brightness(1.16) saturate(1.15)}
+#board .tactical-hex:is(.is-current,.can-attack,.can-heal) .tactical-count{color:var(--hue)}
+#board .tactical-hex :is(.tactical-count,.tactical-hp-text){width:100%;left:0;right:0;bottom:auto;background:none;box-shadow:none;border:0;line-height:1;font-weight:850;text-align:center;text-shadow:0 1px 2px #000,0 0 3px #000,1px 0 2px #000;letter-spacing:-.25px;z-index:2;pointer-events:none;padding:0;margin:0}
+#board .tactical-count{font-size:clamp(13px,calc(12.5px * var(--label-scale)),15px);top:54%;color:#fffbef}
+#board .tactical-hp-text{font-size:clamp(10.6px,calc(10px * var(--label-scale)),12px);top:75%;transform:translateY(-33%);color:var(--hue)}
+#board .tactical-hp{height:2.6px;left:26%;width:48%;top:83.3%;z-index:2;background:#050b10;box-shadow:0 0 1px #fff7}
+#board .tactical-hp i{display:block;height:100%;background:var(--hue)}
+#board .tactical-status{left:17%;width:66%;top:14%;font:800 9.5px/11px Manrope,sans-serif;color:#fff4cb;background:linear-gradient(90deg,transparent,#081828ed 15% 85%,transparent);z-index:3}
+#board .tactical-hex.can-move{background:#7c957f;--tile:radial-gradient(ellipse at 46% 38%,#365e53,#23454a)}
+#board .tactical-hex.can-move:after{display:none}
+#board .tactical-hex.can-move:hover{--tile:radial-gradient(ellipse,#736239,#305148 76%);filter:none}
+#board .fairy .stardust{fill:none;stroke:#ffe78e;stroke-linecap:round;stroke-width:1.85;stroke-dasharray:3.2 6.9 1.7 5.8 4 6.1;filter:drop-shadow(0 0 2px #ffc23e);animation:drift 4.8s linear infinite}
+.fairy .glint,.fairy .pollen{fill:#fff4bd;filter:drop-shadow(0 0 2px #ffd545) drop-shadow(0 0 5px #ffae26);transform-origin:center;transform-box:fill-box;animation:glisten 2.4s ease-in-out infinite alternate}
+.fairy .pollen{fill:#ffe370;animation:floatdust 2.5s ease-in-out infinite}
+@keyframes glisten{from{opacity:.52;transform:scale(.7)}to{opacity:1;transform:scale(1.06)}}
+@keyframes drift{to{stroke-dashoffset:-27.7}}
+@keyframes floatdust{0%,100%{opacity:.12}53%{opacity:.97;transform:translate(1px,-3px)}}
+@media(prefers-reduced-motion:reduce){#board .fairy *{animation:none!important}}
+/* One question, one timer */
+#question.battle-question{top:50%;transform:translate(-50%,-50%);max-height:calc(100dvh - 24px);width:min(740px,calc(var(--combat-width) - 12px));padding:17px 23px;right:auto;overflow:auto;background:radial-gradient(ellipse at 50% 5%,#21444a,#0b2530 67%)}
+#question.battle-question .question-top{line-height:22px;font-size:13px}
+#question.battle-question .timer-track{margin:6px 0 8px;height:4px}
+.matchup,.duelist,#forecast,.outcome>div{display:flex;align-items:center}
+.matchup{gap:9px;color:#eacc8a}
+.matchup svg{width:8%;flex:none}
+.duelist{flex:1;min-width:0;gap:10px;text-align:left;color:#a8edfa;font-size:14px;font-variant-numeric:tabular-nums}
+.duelist.enemy{color:#ffbdad}
+.duelist.recipient{flex-direction:row-reverse;text-align:right}
+.duelist img{width:clamp(48px,7.7vh,74px);aspect-ratio:.866;object-fit:cover;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none}
+.duelist strong{display:block;font-size:clamp(14px,1.2vw,18px);line-height:1.18;margin:0 0 4px;color:#fff4d8}
+.duelist span{white-space:nowrap}
+#forecast{margin:8px 0 0;gap:10px;align-items:stretch}
+.outcome{flex:1;min-width:0;border-radius:8px;padding:9px 6px;color:#a1efca;background:#174137;border:1px solid #70d9aa50;font-size:14px;text-align:center}
+.outcome.wrong{color:#ffc3b1;background:#452c32;border-color:#ed95884d}
+.outcome>div{justify-content:center;gap:5px;flex-wrap:wrap;line-height:1.15}
+.outcome>div span:first-child{font-weight:800;margin-right:5px}
+.outcome strong{font-size:18px;color:white;white-space:nowrap}
+.outcome small{display:block;font-size:12.5px;line-height:1.22;margin-top:4px;color:#f2ede2}
+#question.battle-question .expression{margin:7px 0;font-size:clamp(32px,5.25vh,48px);line-height:1.2;text-align:center}
+#question.battle-question .step-ladder{margin:6px 0 10px;gap:4px}
+#question.battle-question .math-step{margin:0;padding:5px 14px;line-height:1.25}
+#question.battle-question #q-feedback:empty{display:none}
+#question.battle-question .question-footer{margin-top:8px}
+@media(max-height:750px),(max-width:1150px){#question.battle-question{padding:12px 17px}.duelist img{width:44px}.outcome{padding:5px;font-size:13px}.outcome strong{font-size:16px}.outcome small{font-size:12px}#question.battle-question .math-step{padding:3px 10px;font-size:16px}#question.battle-question .answer-options button{min-height:42px;padding:6px;font-size:21px}#question.battle-question .expression{margin:3px 0}#question.battle-question .question-footer{margin-top:5px}}
+
+#board .tactical-hex .tactical-count{top:52%;line-height:1;letter-spacing:-.38px}
+#board .tactical-hex .tactical-hp-text{top:74.5%;line-height:1;letter-spacing:-.38px}
+#board .tactical-hex .tactical-hp{top:84%;width:45%;left:27.5%}
+#board .tactical-hex.is-current .tactical-count:before{content:'› ';color:#ffe59d}
+#board .tactical-hex.is-current .tactical-count:after{content:' ‹';color:#ffe59d}
+#board .tactical-hex.can-attack .tactical-count{color:#ffb9a5}
+#question .outcome{font-variant-numeric:tabular-nums}
+#question .duelist strong{overflow-wrap:anywhere}
+#question .question-top{gap:4px}
+#question #q-timer{white-space:nowrap}
