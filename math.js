@@ -69,7 +69,12 @@ function errors(e){const {a,b,answer:y,trick:k,steps:s}=e,r=[];
 function hash(s){let h=2166136261;for(let c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function shuffle(a,r){for(let i=a.length-1;i>0;i--){let j=r.int(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
 function choices(answer,key,mode,e){const rng=new RNG(hash(key+'|'+mode));if(e?.labels)return shuffle(e.labels.map((_,i)=>i),rng);if(e?.options)return shuffle([...e.options],rng);let n=mode==='pick9'?4:mode==='type9'?0:Data.modes[mode]?.choices||5;if(!n)return [];n=Math.max(2,n);const v=new Set([answer]);function put(x){if(Number.isFinite(x)&&x>=0&&v.size<n)v.add(x)}
- if(answer===0)[1,10,2,5,9].forEach(put);if(e)errors(e).forEach(p=>put(p.v));let d=Number.isInteger(answer)?1:.25;for(let i=1;v.size<n;i++){put(answer+i*d);put(answer-i*d)}return shuffle([...v],rng)}
+ if(answer===0)[1,10,2,5,9].forEach(put);if(e)errors(e).forEach(p=>put(p.v));
+ // At least one wrong option shares the last digit with the correct answer.
+ if(Number.isInteger(answer)){const dig=Math.abs(answer)%10,sameDigit=x=>x!==answer&&Number.isInteger(x)&&Math.abs(x)%10===dig;
+  if(![...v].some(sameDigit)){const cand=[answer+10,answer-10,answer+20,answer-20].find(x=>Number.isFinite(x)&&x>=0&&x!==answer&&!v.has(x));
+   if(cand!=null){if(v.size>=n){const drop=[...v].find(x=>!sameDigit(x)&&x!==answer);if(drop!=null)v.delete(drop)}v.add(cand)}}}
+ let d=Number.isInteger(answer)?1:.25;for(let i=1;v.size<n;i++){put(answer+i*d);put(answer-i*d)}return shuffle([...v],rng)}
 function form(e,type,r){if(e.twist)return e;let {a,b,product:y,fact:f}=e;let mul=e.op==='×'&&Number.isInteger(b)&&Number.isInteger(a),step=(text,answer)=>({text,answer});const make=o=>describe({...e,type,bossOnly:['method','error'].includes(type),note:'',...o});
  if(type==='inverse'&&mul){let j=r.int(0,2),z=j===0?b:a,k=j===0?a:b;return make({title:[`${a} × ? = ${y}`,`? × ${b} = ${y}`,`${y} : ${b} = ?`][j],answer:z,known:k,steps:[step(`${y} : ${k}`,z)],note:`Проверка: ${f} = ${y}.`})}
  if(type==='estimate'&&y>=10){let d=y<50?5:y<200?10:y<1000?20:y<3000?50:100;let v=Math.round(y/d)*d;for(let j=0;j<5&&(v===y||Math.abs(y-v)*2===d);j++){d++;v=Math.round(y/d)*d}if(Math.abs(y-v)*2===d||v===y||v<d*2)return e;let pos=r.int(0,2);return make({title:`К какому числу ближе ${f}?`,answer:v,options:[v-pos*d,v+(1-pos)*d,v+(2-pos)*d],exact:e,steps:[step('Выбери ближайшее число',v)]})}
