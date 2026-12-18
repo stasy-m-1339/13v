@@ -1,6 +1,6 @@
 /* Сила знаний — поле 9×7; палитра ближе к приятному 11v */
 .war13{--siege-moss:#2a4a44;--siege-ink:#0b1c24;--siege-brass:#c9a265;--siege-ally:#76d0e6;--siege-foe:#f0a090;--siege-hp:#7fe0b0;--siege-tile:linear-gradient(155deg,#2b4a52cc,#163541d8);grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr);max-width:1580px}
-.war13>div{width:min(100%,108vh);margin:auto;overflow:visible;padding:10px 8px 14px}
+.war13>div{width:min(100%,108vh);margin:auto;overflow:visible;padding:18px 16px 22px}
 .queue13{display:flex;align-items:center;gap:6px;min-height:51px;overflow-x:auto;white-space:nowrap;color:var(--pale);font-weight:700;padding-bottom:7px}
 .queue13 button.small{display:flex;align-items:center;gap:3px;padding:2px 6px;flex-shrink:0}
 .queue13 button:first-child{border-color:var(--gold);background:#644e2c}
@@ -13,11 +13,17 @@
   linear-gradient(130deg,#073745,#234c4e)}
 .board13 .board-soil:before,.board13 .board-soil:after{content:'';position:absolute;pointer-events:none;inset:7px;opacity:.42;background:url(ui/corner.svg) top left/56px no-repeat}
 .board13 .board-soil:after{transform:rotate(180deg)}
-.board13 .hex13{--edge:#9eb8b880;--tile:var(--siege-tile);--hex:polygon(50% 1%,99% 25%,99% 75%,50% 99%,1% 75%,1% 25%);--hue:var(--siege-ally);position:absolute;z-index:1;display:block;isolation:isolate;clip-path:none;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;color:#ffefc0;font:800 3.2cqw/1 Manrope,sans-serif;cursor:pointer;margin:0;padding:0;width:10.52632%;height:18.18%;min-height:0;min-width:0;transform:none;transition:filter .15s;touch-action:manipulation}
+.board13 .hex13{--edge:#9eb8b880;--tile:var(--siege-tile);--hex:polygon(50% 1%,99% 25%,99% 75%,50% 99%,1% 75%,1% 25%);--hue:var(--siege-ally);position:absolute;z-index:1;display:block;isolation:isolate;clip-path:none;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;color:#ffefc0;font:800 3.2cqw/1 Manrope,sans-serif;cursor:pointer;margin:0;padding:0;width:10.52632%;height:18.18%;min-height:0;min-width:0;transform:none;transition:filter .15s;touch-action:manipulation;filter:none}
+.board13 .rock13,.board13 .cover13,.board13 .fort13{z-index:2}
+.board13 .friend13,.board13 .enemy13{z-index:4}
+.board13 .hex13.lit13{z-index:6}
 .board13 .hex13:nth-of-type(3n){--tile:linear-gradient(155deg,#294853cc,#133040d8)}
 .board13 .hex13:nth-of-type(7n){--tile:linear-gradient(155deg,#32515acc,#173643d8)}
-.board13 .hex-clip{position:absolute;inset:0;z-index:0;clip-path:var(--hex);background:var(--edge);pointer-events:none}
+.board13 .hex-clip{position:absolute;inset:0;z-index:0;clip-path:var(--hex);background:var(--edge);overflow:hidden;pointer-events:none}
 .board13 .hex-clip>i{position:absolute;inset:1.6px;background:var(--tile);clip-path:var(--hex);z-index:0;pointer-events:none}
+.board13 .hex-clip:has(img)>i{opacity:0}
+.board13 .friend13 .hex-clip:has(img),.board13 .enemy13 .hex-clip:has(img){background:color-mix(in srgb,var(--hue) 22%,#0a1a24)}
+.board13 .fort13 .hex-clip:has(img),.board13 .rock13 .hex-clip:has(img),.board13 .cover13 .hex-clip:has(img){background:#1a2830}
 .board13 .hex13:before,.board13 .hex13:after{display:none}
 .board13 .friend13{--edge:var(--siege-ally);--tile:linear-gradient(140deg,#4b99bce0,#0c344dee);--hue:var(--siege-ally)}
 .board13 .enemy13{--edge:var(--siege-foe);--tile:linear-gradient(145deg,#994e48e0,#41222cee);--hue:var(--siege-foe)}
@@ -28,26 +34,29 @@
 .board13 .rock13{--edge:#65747a;--tile:linear-gradient(#374450ee,#172634f0)}
 .board13 .cover13{--edge:#7a9a82;--tile:linear-gradient(150deg,#2f4f44ee,#1a322cee)}
 .board13 .fort13{--edge:#e2c07a;--tile:radial-gradient(ellipse at 50% 35%,#c9a265cc,#3a2a18ee)}
-.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled)){filter:brightness(1.12);outline:0}
-.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled)) .hex-clip{background:#ffe39a}
+.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled)){outline:0}
+.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled)) .hex-clip{box-shadow:0 0 0 2px #ffe39a,0 0 10px #ffe39a88}
 .board13 .hex13:is(.attack,.heal,.node13,.lit13,:focus-visible,:hover) .hex-clip>i{inset:4px}
-.board13 .hex-art{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:none;pointer-events:none}
-.board13 .fort-art{object-fit:cover;object-position:center 30%;filter:saturate(1.05) contrast(1.05)}
-.board13 .friend13 .hex-clip:after,.board13 .enemy13 .hex-clip:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,var(--siege-ink) 0%,#05111ea8 14%,transparent 36%),linear-gradient(90deg,color-mix(in srgb,var(--hue) 28%,transparent),transparent 18% 82%,color-mix(in srgb,var(--hue) 28%,transparent))}
-.board13 .badge13{position:absolute;z-index:4;display:flex;flex-direction:column;gap:2px;min-width:44%;max-width:78%;padding:3px 6px 4px;border-radius:6px;background:linear-gradient(180deg,#0d2230f2,#08151df5);border:1px solid #d7b56a66;box-shadow:0 2px 6px #000a;pointer-events:none;line-height:1;font-variant-numeric:tabular-nums}
-.board13 .badge13 b{display:block;font:800 clamp(10px,2.15cqw,14px)/1.05 Manrope,sans-serif;color:#fff6df;text-shadow:0 1px 2px #000;letter-spacing:-.2px;white-space:nowrap}
-.board13 .badge13 em{display:block;margin-top:1px;font:700 clamp(9px,1.7cqw,11px)/1 Manrope,sans-serif;font-style:normal;color:var(--hue);text-shadow:0 1px 2px #000}
-.board13 .badge13 .hpbar13{display:block;height:2.5px;margin-top:3px;border-radius:2px;overflow:hidden;background:#050b10;box-shadow:inset 0 0 0 1px #fff2}
-.board13 .badge13 .hpbar13 i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#50ba94,var(--siege-hp))}
-.board13 .enemy13 .badge13{background:linear-gradient(180deg,#3a1820f2,#1c0c12f5);border-color:#ffb4a055}
+/* Ассеты — гекс с прозрачными углами; сильный зум, чтобы opaque заполнил clip ячейки */
+.board13 .hex-clip>.hex-art,
+.board13 .hex-clip>.terrain-art{position:absolute;z-index:1;left:50%;top:50%;width:220%;height:220%;max-width:none!important;max-height:none!important;margin:0;padding:0;transform:translate(-50%,-50%);object-fit:fill;object-position:center;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none;pointer-events:none}
+.board13 .hex-clip>.fort-art{width:260%;height:260%;filter:saturate(1.18) contrast(1.12) brightness(1.08)}
+.board13 .hex-clip>.terrain-art{width:220%;height:220%;opacity:1;filter:brightness(.92) saturate(1.02) contrast(1.05)}
+.board13 .hex-clip>.cover-art{width:220%;height:220%;opacity:.94;filter:brightness(.97) saturate(1.1) hue-rotate(12deg)}
+.board13 .friend13 .hex-clip:after,.board13 .enemy13 .hex-clip:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,color-mix(in srgb,var(--hue) 35%,transparent),transparent 22%)}
+.board13 .fort13 .hex-clip:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,#e2c07a28,transparent 70%)}
+.board13 .badge13{position:absolute;z-index:8;display:grid;gap:4px;min-width:4.4em;width:max-content;max-width:none;padding:7px 10px 8px;border-radius:10px;background:linear-gradient(165deg,#143044fa,#081820fc);border:1.5px solid #e8c878;box-shadow:0 4px 14px #000d,inset 0 1px #fff2;pointer-events:none;line-height:1;font-variant-numeric:tabular-nums}
+.board13 .badge13 b{display:block;font:800 clamp(14px,3.1cqw,20px)/1 Manrope,sans-serif;color:#fff8e6;text-shadow:0 1px 3px #000;letter-spacing:-.35px;white-space:nowrap}
+.board13 .badge13 em{display:block;font:700 clamp(11px,2.3cqw,15px)/1 Manrope,sans-serif;font-style:normal;color:var(--hue);text-shadow:0 1px 2px #000;white-space:nowrap}
+.board13 .badge13 .hpbar13{display:block;width:100%;height:4px;margin-top:2px;border-radius:3px;overflow:hidden;background:#050b10;box-shadow:inset 0 0 0 1px #fff3}
+.board13 .badge13 .hpbar13 i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#50ba94,var(--siege-hp))}
+.board13 .enemy13 .badge13{background:linear-gradient(165deg,#521e28fa,#1a080efc);border-color:#ffb0a0}
 .board13 .enemy13 .badge13 em{color:var(--siege-foe)}
 .board13 .enemy13 .badge13 .hpbar13 i{background:linear-gradient(90deg,#c45a55,var(--siege-foe))}
-.board13 .badge-sw{left:-12%;bottom:-10%;align-items:flex-start;text-align:left}
-.board13 .badge-se{right:-12%;bottom:-10%;align-items:flex-end;text-align:right}
-.board13 .badge-n{left:50%;top:-12%;transform:translateX(-50%);align-items:center;text-align:center;min-width:48%;padding:3px 7px;background:linear-gradient(180deg,#4a3518f2,#24180cf5);border-color:#e2c07a88}
-.board13 .badge-n b{color:#ffe39a;font-size:clamp(9px,1.9cqw,12px);letter-spacing:.04em;text-transform:uppercase}
-.board13 .terrain-art{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;filter:brightness(.82) saturate(.9) contrast(1.05);pointer-events:none}
-.board13 .cover-art{opacity:.78;filter:brightness(.9) saturate(1.05) hue-rotate(18deg)}
+.board13 .badge-sw{left:auto;right:62%;bottom:-28%;top:auto;text-align:left;transform:translate(-6%,0)}
+.board13 .badge-se{left:62%;right:auto;bottom:-28%;top:auto;text-align:right;transform:translate(6%,0)}
+.board13 .badge-n{left:50%;right:auto;top:-30%;bottom:auto;transform:translate(-50%,0);text-align:center;min-width:5em;padding:7px 12px;background:linear-gradient(165deg,#6a4a1afa,#2a1a0afc);border-color:#ffe39a;box-shadow:0 4px 16px #000d,0 0 0 1px #e2c07a55}
+.board13 .badge-n b{color:#ffe39a;font-size:clamp(12px,2.5cqw,16px);letter-spacing:.08em;text-transform:uppercase}
 .board13 .node-mark{position:absolute;z-index:5;inset:auto;top:10%;left:50%;transform:translateX(-50%);font-size:4cqw;color:#ffdb75;text-shadow:0 1px 3px #000;background:none;pointer-events:none}
 .board13 .hex13>*{pointer-events:none}
 .war13 aside h3{margin:0 0 8px;color:var(--pale)}.war13 aside p{margin:9px 0 16px}.war13 .row{gap:8px}.war13 .card13{background:#1e4448;border-color:#938457}
