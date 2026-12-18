@@ -9,7 +9,7 @@ function finish(win){let {i,type:t}=F,duel=t==='duel',siege=t==='siege',first=du
  if(win){gold=first?C().reward+i*5:8;xp=first?35:5;mr=5;
  if(duel){story=L[i].guardianDefeat;if(first){S.duels++;earn(i);if(i<4)items.push(i?U[allies[i]].name+' присоединяются к армии':'Мечники получают подкрепление: +1');if(!i)S.hired[0]++}}
  else if(siege){story=L[i].siegeVictory;if(first){S.won++;items.push('Осколок Равновесия · '+S.won+' из 7');S.loc=Math.min(6,S.won)} }
- else if(t==='train'){gold=F.clean*2;xp=F.clean;mr=0;story='Лучший способ запомнить приём — вернуться к нему завтра с новыми числами.'}
+ else if(t==='train'){let need=Math.ceil((opt().target/10)*Math.max(1,F.n)),pass=F.n&&F.clean>=need;gold=F.clean*2;xp=F.clean;mr=pass?5:0;story=pass?`Зачёт школы: ${F.clean}/${F.n} чистых (нужно ≥ ${need}).`:`Чистых ${F.clean}/${F.n} — для зачёта нужно ≥ ${need} (${opt().target} из 10). Можно повторить разминку.`}
  else if(t==='chest'){unique(S.chests,i);gold=20;xp=10;story='Снежок фыркает: под мхом блестит замок! Внутри — золото и записка: «'+rules[i]+'»'}
  else if(t==='tower'){S.tower++;story='Открыт этаж '+(S.tower+1);if(S.tower%5===0)gold+=50}
  else if(t==='trip'){S.trips++;story='Письмо доставлено. Вдоль дороги снова зажглись огни.'}else if(t==='exam'){S.crown=true;items.push('Титул Великого Магистра');story='Логика: «Теперь ты можешь передавать секреты другим!»'}
