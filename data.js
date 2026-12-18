@@ -261,12 +261,12 @@ const defaults={
     ]
   ],
   "hire": {
-    "sword": 8,
-    "archer": 10,
-    "healer": 12,
-    "mage": 15
+    "sword": 12,
+    "archer": 15,
+    "healer": 18,
+    "mage": 24
   },
-  "reward": 35,
+  "reward": 24,
   "prices": [
     8,
     15,
