@@ -4,7 +4,7 @@ const relics=[['Медальон Логики',2,'Исправленная ат�
 const relicGate=i=>i<7?boss(i).name:['Исправь 3 ошибки','Лесной тайник','Освой §12','Освой 15 параграфов','Закрепи §§7–10','Открой три тайника','Освой все 30','Собери 7 осколков'][i-7];
 function earn(i){if(!S.items.includes(i)){S.items.push(i);if(!S.gear.some(j=>relics[j][1]===relics[i][1]))S.gear.push(i);return relics[i][0]}}
 function discoveries(){let gains=[];[sum(Object.values(S.stats).map(s=>s.fixed))>=3,S.chests.includes(2),stars(12)>=2,learned()>=15,lands[2].every(p=>stars(p)===3),S.chests.length>=3,learned()===30,S.won===7].forEach((ok,i)=>{if(ok){let g=earn(i+7);if(g)gains.push(g)}});return gains}
-function equip(i){if(F||!S.items.includes(i))return;let on=wear(i);S.gear=S.gear.filter(j=>relics[j][1]!==relics[i][1]);if(!on)S.gear.push(i);S.mr=Math.min(S.mr,maxMR());save();render();journal(4)}
+function equip(i){if(F||!S.items.includes(i))return;let on=wear(i);S.gear=S.gear.filter(j=>relics[j][1]!==relics[i][1]);if(!on)S.gear.push(i);S.mr=Math.min(S.mr,maxMR());save();render();journal(1)}
 function choosePerk(i){if(!ready()||F)return;S.perks.push(Data.perks[level()+1][i][0]);save();render();if(ready())levelUp();else closePop()}
 function levelUp(){if(!ready()||F)return;pop('Новый уровень · '+(level()+1),`<p>Выбери один постоянный талант. В следующей паре ты снова сможешь выбрать любой путь.</p><div class="tiles">${Data.perks[level()+1].map(([k,n,t],j)=>`<button class="card13" onclick="choosePerk(${j})"><h2>${n}</h2>${t}<hr>Выбрать</button>`).join('')}</div>`)}
 const spells=[['Разложение',[1],'Следующий удар врага на 40% слабее.'],['Двойник',[7,8],'Копия активной группы с половиной сил до конца следующего раунда.'],['Половина',[9],'Половина следующего входящего урона.'],['Пятая доля',[22],'Убирает щит первой защищённой цели.'],['Четверть',[12],'В этом раунде атаки сильнее на 25%.'],['Эхо девятки',[20],'Повтори половину прошлого удара по той же цели.'],['Квадрат силы',[25],'Маги наносят двойной урон до конца боя.'],['Разность квадратов',[29],'Сними все щиты, разрушь одну печать, источник или кристалл.'],['Равновесие',[1,11,25],'Верни 30% здоровья каждой живой группе.']];
@@ -13,4 +13,4 @@ function troops(k,foe=false){let u=copy(C().units[k]);if(foe)return u;let j=alli
 const locks=[1,8,22,25],hireCap=12,upCost=75;
 // Progressive hire: base from cfg, +2 gold per already hired of that type (soft cap via hireCap).
 const hireCost=i=>C().hire[allies[i]]+2*S.hired[i];
-function buy(i,up){let n=up?upCost:hireCost(i);if(F||S.gold<n||i>=Math.max(1,S.duels)|| (up?S.up.includes(i)||stars(locks[i])<2:S.hired[i]>=hireCap))return;S.gold-=n;if(up)S.up.push(i);else S.hired[i]++;save();render();journal(1)}
+function buy(i,up){let n=up?upCost:hireCost(i);if(F||S.gold<n||i>=Math.max(1,S.duels)|| (up?S.up.includes(i)||stars(locks[i])<2:S.hired[i]>=hireCap))return;S.gold-=n;if(up)S.up.push(i);else S.hired[i]++;save();render();journal(0)}
