@@ -24,12 +24,18 @@ function magic(j){if(F?.type!=='siege'||F.setup||F.q||F.miss||F.receipt||F.casts
 function breath(){if(!has('breath')||F.breath)return;let u=active(),x=heal(u,u.max/5);if(!x)return toast('Здоровье полное');F.breath=true;event13('Второе дыхание: +'+x);commit()}
 let tick=0;
 function freeze(){if(tick&&F?.q)F.q.ms+=performance.now()-tick;tick=0}
-function clock(){let q=F?.q;if(!q||!tick)return;let ms=q.ms+performance.now()-tick;if($('#clock13'))$('#clock13').textContent=Math.max(0,Math.ceil(q.limit-ms/1000))+' с';if(q.speed===3&&ms>=q.limit*1000)answer13(null)}
+function clock(){let q=F?.q;if(!q||!tick||q.paused)return;let ms=q.ms+performance.now()-tick,grow=q.grow,pct=grow?Math.min(100,100*ms/(q.limit*1000)):Math.max(0,100*(1-ms/(q.limit*1000)));
+ if($('#clock13'))$('#clock13').textContent=grow?(ms/1000).toFixed(1)+' с ↑':Math.max(0,Math.ceil(q.limit-ms/1000))+' с';
+ let bar=$('#q-progress');if(bar){bar.style.width=pct+'%';bar.style.background=grow?'#6fd6a2':'#ff7164'}
+ if(q.speed===3&&ms>=q.limit*1000)answer13(null)}
 setInterval(clock,100);document.addEventListener('visibilitychange',()=>{freeze();lastTime=Date.now();if(document.hidden&&page==='run'&&$('#overlay').hidden)pauseGame();else if(!document.hidden)resumeClock()});
 function answer13(val,auto=false){let q=F?.q;if(!q||page!=='run'||!$('#overlay').hidden)return;freeze();if(val!==null){val=String(val).trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(val)||!isFinite(+val)){resumeClock();return toast('Введи число')};val=+val}
- let ok=val===q.answer,info=record(q,ok,val,auto);if(!ok&&!q.retry&&!auto&&['duel','siege','train'].includes(F.type)&&F.count!==0){F.miss={p:q.p,fact:q.fact,input:val,answer:q.answer};F.q=null;Sound.effect('bad');return commit()}
+ let ok=val===q.answer,info=record(q,ok,val,auto);
+ // School: mandatory explain → similar. Duel/siege: soft second chance.
+ if(!ok&&!q.retry&&!auto&&((F.type==='train')||(['duel','siege'].includes(F.type)&&F.count!==0))){
+  F.miss={p:q.p,fact:q.fact,input:val,answer:q.answer,solution:q.solution,why:q.why,schoolLoop:F.type==='train'};F.q=null;Sound.effect('bad');return commit()}
  settle(q,ok,info,auto)}
-function retry13(yes){if(!F?.miss)return;let m=F.miss;F.miss=null;if(yes)ask(F.action,{p:m.p,form:'direct',fact:m.fact});else settle(m,false,{msg:[],clean:false},false)}
+function retry13(yes){if(!F?.miss)return;let m=F.miss;F.miss=null;if(yes)ask(F.action,{p:m.p,form:'direct',fact:m.fact,schoolLoop:!!m.schoolLoop});else settle(m,false,{msg:[],clean:false},false)}
 function settle(q,ok,info,auto){let row=F.log.at(-1),text=applyAction(q,ok,info.clean,auto);row.result=text;F.n++;F.correct+=+ok;F.clean+=+info.clean;F.q=null;F.receipt={text,msg:info.msg,ok,input:row.input,answer:row.answer,solution:row.solution};event13(text);Sound.effect(ok?'good':'bad');commit()}
 function hint13(){freeze();let q=F.q;if(!q||q.help>=3)return;q.help++;q.paused=true;commit()}
 function rune(){if(!wear(6)||F.rune||F.type==='exam')return;F.rune=true;answer13(F.q.answer,true)}
