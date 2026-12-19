@@ -6,8 +6,11 @@
 .queue13 button:first-child{border-color:var(--gold);background:#644e2c}
 .token13{width:32px;height:34px;object-fit:contain;vertical-align:middle}
 .board13{position:relative;isolation:isolate;width:100%;aspect-ratio:9.5/6.36;container-type:inline-size;border-radius:12px;overflow:visible;border:0;box-shadow:none;background:transparent}
+.board13{--siege-bg:url(ui/siege-bg-meadow.webp)}
 .board13 .board-soil{position:absolute;inset:0;z-index:0;border-radius:12px;overflow:hidden;pointer-events:none;border:1px solid #ba955b9c;box-shadow:0 0 0 5px var(--siege-ink),0 16px 36px #0009,inset 0 0 40px #030b138c;background:
-  radial-gradient(ellipse at 42% 36%,#31636e55,#092031c4 62%,#051820f0),
+  radial-gradient(ellipse at 48% 38%,#24485255,#071820e6 60%,#041018f4),
+  linear-gradient(180deg,#0a1c2866,#071820aa 70%,#041018dd),
+  var(--siege-bg) center/cover no-repeat,
   url(ui/sky.svg) center/cover,
   var(--terrain) center/cover,
   linear-gradient(130deg,#073745,#234c4e)}
