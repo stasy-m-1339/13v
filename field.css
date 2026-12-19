@@ -64,6 +64,7 @@
 .relic-lead{margin:0 0 12px;color:var(--pale)}
 .relic-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .relic-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.relic-school{margin:0;color:#e8c77d;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .relic-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
 @media(max-width:920px){.relic-slots{grid-template-columns:minmax(0,1fr)}}
 body.stack13 .relic-slots,body.tiny13 .relic-slots{grid-template-columns:minmax(0,1fr)}
