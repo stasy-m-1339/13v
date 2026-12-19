@@ -42,13 +42,19 @@
 .board13 .hex-clip>img.fort-art{filter:saturate(1.08) contrast(1.05)}
 .board13 .friend13 .hex-clip:after,.board13 .enemy13 .hex-clip:after{content:'';position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0;z-index:1;background:linear-gradient(0deg,var(--ink,#05111e) 3%,#05111ef5 19%,#05111ea8 34%,transparent 50%),linear-gradient(90deg,color-mix(in srgb,var(--hue) 40%,transparent),transparent 18% 82%,color-mix(in srgb,var(--hue) 40%,transparent))}
 .board13 .hex13.lit13 .hex-clip>img.hex-art{filter:brightness(1.16) saturate(1.15)}
-/* Плашки как в 13v: счётчик + полоска HP внутри гекса, чуть мягче */
-.board13 .hex-clip>.count13,.board13 .hex-clip>.fort-label{position:absolute;z-index:3;right:9%;bottom:18%;font:800 clamp(11px,2.35cqw,18px)/1.15 Manrope,sans-serif;color:#fff9ef;background:#0a1826e6;border-radius:5px;padding:.06em .34em .1em;box-shadow:0 1px 3px #0009,0 0 0 1px #ffffff28;letter-spacing:-.02em;font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 1px 1px #0008;white-space:nowrap}
-.board13 .enemy13 .hex-clip>.count13{background:#6f1d24ee;box-shadow:0 1px 3px #0009,0 0 0 1px #ffc2b038}
-.board13 .hex-clip>.hp13{position:absolute;z-index:3;left:14%;bottom:13%;height:5.2%;min-height:3px;max-height:7px;border-radius:999px;background:linear-gradient(90deg,#5ecf98,#b6ffd0);box-shadow:0 0 0 1px #041820b0,0 1px 2px #0007;font-style:normal;pointer-events:none}
-.board13 .enemy13 .hex-clip>.hp13{background:linear-gradient(90deg,#e06a58,#ffb39a)}
-.board13 .hex-clip>.fort-label{left:50%;right:auto;bottom:12%;width:max-content;max-width:none;transform:translateX(-50%);background:#3a2a14ee;color:#ffe7a8;font-size:clamp(9px,1.85cqw,12px);letter-spacing:.08em;text-transform:uppercase;padding:.14em .55em;box-shadow:0 1px 3px #000a,0 0 0 1px #e2c07a44}
+.board13 .badge13{position:absolute;z-index:8;display:grid;gap:4px;min-width:4.4em;width:max-content;max-width:none;padding:7px 10px 8px;border-radius:10px;background:linear-gradient(165deg,#143044fa,#081820fc);border:1.5px solid #e8c878;box-shadow:0 4px 14px #000d,inset 0 1px #fff2;pointer-events:none;line-height:1;font-variant-numeric:tabular-nums}
+.board13 .badge13 b{display:block;font:800 clamp(14px,3.1cqw,20px)/1 Manrope,sans-serif;color:#fff8e6;text-shadow:0 1px 3px #000;letter-spacing:-.35px;white-space:nowrap}
+.board13 .badge13 em{display:block;font:700 clamp(11px,2.3cqw,15px)/1 Manrope,sans-serif;font-style:normal;color:var(--hue);text-shadow:0 1px 2px #000;white-space:nowrap}
+.board13 .badge13 .hpbar13{display:block;width:100%;height:4px;margin-top:2px;border-radius:3px;overflow:hidden;background:#050b10;box-shadow:inset 0 0 0 1px #fff3}
+.board13 .badge13 .hpbar13 i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#50ba94,var(--siege-hp))}
+.board13 .enemy13 .badge13{background:linear-gradient(165deg,#521e28fa,#1a080efc);border-color:#ffb0a0}
+.board13 .enemy13 .badge13 em{color:var(--siege-foe)}
+.board13 .enemy13 .badge13 .hpbar13 i{background:linear-gradient(90deg,#c45a55,var(--siege-foe))}
+.board13 .badge-sw{left:auto;right:62%;bottom:-28%;top:auto;text-align:left;transform:translate(-6%,0)}
+.board13 .badge-se{left:62%;right:auto;bottom:-28%;top:auto;text-align:right;transform:translate(6%,0)}
+.board13 .badge-n{left:50%;right:auto;top:auto;bottom:-32%;transform:translate(-50%,0);text-align:center;min-width:5em;padding:7px 12px;background:linear-gradient(165deg,#6a4a1afa,#2a1a0afc);border-color:#ffe39a;box-shadow:0 4px 16px #000d,0 0 0 1px #e2c07a55}
 .board13 .fort13{z-index:5}
+.board13 .badge-n b{color:#ffe39a;font-size:clamp(12px,2.5cqw,16px);letter-spacing:.08em;text-transform:uppercase}
 .board13 .node-mark{position:absolute;z-index:5;inset:auto;top:10%;left:50%;transform:translateX(-50%);font-size:4cqw;color:#ffdb75;text-shadow:0 1px 3px #000;background:none;pointer-events:none}
 .board13 .hex13>*{pointer-events:none}
 .war13 aside h3{margin:0 0 8px;color:var(--pale)}.war13 aside p{margin:9px 0 16px}.war13 .row{gap:8px}.war13 .card13{background:#1e4448;border-color:#938457}
