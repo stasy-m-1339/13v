@@ -28,14 +28,23 @@ function relicsPanel(){const kinds=['Защита','Магия','Помощь'];
  const cols=kinds.map((k,t)=>{let worn=S.gear.find(j=>relics[j][1]===t);return `<section class="relic-col" aria-label="${k}"><div class="relic-slot ${worn!=null?'filled':''}">${worn!=null?`<img src="ui/relic-${worn}.webp" alt="">`:'<span class="relic-slot-ph" aria-hidden="true"></span>'}<small>${k}</small><b>${worn!=null?esc(relics[worn][0]):'Пусто'}</b>${worn!=null?`<button type="button" class="relic-off" onclick="unequipRelic(${worn})" ${F?'disabled':''}>Снять</button>`:''}</div><div class="relic-grid">${relics.map((r,i)=>r[1]===t?card(r,i):'').join('')}</div></section>`}).join('');
  const empty=S.items.length?'':`<div class="relic-empty"><h3>Сумка пока пуста</h3><p>Артефакты появятся за победу над хранителем, осаду и особые задания. Надевается по одному на защиту, магию и помощь.</p></div>`;
  return `<p class="relic-lead">Три места — по одному предмету каждого типа. Первый найденный для свободного места надевается сразу.</p>${empty}<div class="relic-board">${cols}</div>`}
-// Дневник = лагерь: армия / снаряжение / магия / герой / бестиарий / задания / итоги / летопись (без «30 секретов» — это Школа).
+function talentsPanel(){const kinds=['Войско','Стойкость','Знание'],group={blade:0,tactics:0,range:0,march:0,legend:0,spark:0,breath:1,endure:1,heart:1,art:1,patience:2,pupil:2,master:2,notes:2,recall:2,rhythm:2,scholar:2,sage:2};
+ const all=Data.perks.flatMap((pair,lv)=>pair?pair.map(p=>[...p,lv]):[]);
+ const next=Data.perks[level()+1];
+ const gate=([k,,,lv])=>{if(has(k))return'';let taken=S.perks[lv-2];if(taken)return 'На этом уровне уже выбран другой талант';if(level()+1!==lv)return 'Откроется на уровне '+lv;if(!ready())return 'Нужно '+(level()*55)+' опыта';return 'Можно выбрать'};
+ const card=([k,n,t,lv])=>{let on=has(k),can=!F&&(on||ready()&&next&&next.some(p=>p[0]===k));
+  return `<article class="relic-card ${on?'worn':can?'':'locked'} ${can?'pick':''}" ${can?`role="button" tabindex="0" aria-pressed="${on}" onclick="togglePerk('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePerk('${k}')}"`:''}><img src="ui/perk-${k}.webp" alt=""><div><span class="relic-kind">${kinds[group[k]]} · ур. ${lv}</span><h3>${esc(n)}</h3><p>${esc(t)}</p>${on?'<em class="relic-onmark">Выбрано</em>':`<em class="relic-gate">${esc(gate([k,n,t,lv]))}</em>`}</div></article>`};
+ const slots=kinds.map((name,t)=>{let worn=[...S.perks].reverse().find(k=>group[k]===t);return `<div class="relic-slot ${worn?'filled':''}">${worn?`<img src="ui/perk-${worn}.webp" alt="">`:'<span class="relic-slot-ph" aria-hidden="true"></span>'}<small>${name}</small><b>${worn?esc(all.find(p=>p[0]===worn)[1]):'Пусто'}</b>${worn&&!F?`<button type="button" class="relic-off" onclick="dropPerk('${worn}')">Снять</button>`:''}</div>`}).join('');
+ const cols=kinds.map((name,t)=>`<section class="relic-col" aria-label="${name}"><div class="relic-grid">${all.filter(p=>group[p[0]]===t).map(card).join('')}</div></section>`).join('');
+ return `<p class="relic-lead">Уровень ${level()} · ${S.xp} опыта. На каждом уровне выбирается один талант из пары. Нажми на доступную карточку, чтобы выбрать; повторный клик снимает этот талант и все следующие.</p><div class="relic-slots">${slots}</div><div class="relic-board">${cols}</div>`}
+// Дневник = лагерь: армия / снаряжение / магия / таланты / бестиарий / задания / итоги / летопись (без «30 секретов» — это Школа).
 function journal(j=0){if(F?.q&&page==='run'){if(F.type==='exam')return toast('Во время экзамена дневник закрыт');freeze();if(!F.q.help){if(!confirm('Открытие дневника во время вопроса считается подсказкой. Продолжить?')){resumeClock();return}F.q.help=1;F.q.paused=true;render()}save()}
- const tabsMeta=[['sword','Армия'],['bag','Снаряжение'],['spark','Магия'],['crest','Герой'],['help','Бестиарий'],['map','Задания'],['crest','Итоги'],['book','Летопись']];
+ const tabsMeta=[['sword','Армия'],['bag','Снаряжение'],['spark','Магия'],['crest','Таланты'],['help','Бестиарий'],['map','Задания'],['crest','Итоги'],['book','Летопись']];
  let tabs=group(join(tabsMeta.map(([ic,n],i)=>ibt(ic,n,`journal(${i})`,'small tab13 '+(i===j?'selected':''))))),s='';
  if(j===0)s=army();
  else if(j===1)s=relicsPanel();
  else if(j===2)s=magicList();
- else if(j===3)s=`<p>Уровень ${level()} · ${S.xp} опыта</p>`+join(Data.perks.map((pair,i)=>pair?`<h3>Уровень ${i} · ${(i-1)*55} XP</h3><div class="tiles">${join(pair.map(([k,n,t],r)=>btn(`${has(k)?'✓ ':''}${n}<br>${t}`,`choosePerk(${r})`,has(k)?'selected':'',!!F||!ready()||level()+1!==i)))}</div>`:''));
+ else if(j===3)s=talentsPanel();
  else if(j===4)s=join(keys.slice(4).map(k=>S.meet[k]?unitCard(k):box('◈ Неизвестный противник')))+join(L.slice(0,S.duels+1).map((l,i)=>box(`<b>${boss(i).name}</b> · ${rules[i]}`)));
  else if(j===5)s=join(L.map((l,i)=>box(`<h3>${l.name} ${i<S.won?'⚑':''}</h3>${aims[i]}<br>Тайник: ${S.chests.includes(i)?'✓ открыт':'3 решения без ошибок'}`)))+box('Великий Магистр: закрепи все параграфы и пройди итоговое испытание после финала.');
  else if(j===6)s=summary()+`<p>Практика и звёзды — в Школе.</p>`+group(ibt('quill','Открыть школу','school()')+btn('Подробно по параграфам','supervisor(1)','small'));
