@@ -44,7 +44,7 @@
 .board13 .hex-clip>img.cover-art{filter:brightness(.92) saturate(1.05) hue-rotate(12deg)}
 .board13 .fort13>img.fort-art{position:absolute;z-index:3;left:-14%;top:-22%;width:128%;height:128%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 4px #000a) saturate(1.06) contrast(1.04)}
 /* Только Долина Магии: башенки выше края гекса, основание выступает меньше. Остальные замки держат общую посадку. */
-.board13 .fort13>img.fort-art[src*="fort-15"]{left:-31%;top:-78%;width:162%;height:186%;object-position:center bottom}
+.board13 .fort13>img.fort-art[src*="fort-15"]{left:-19%;top:-50%;width:138%;height:142%;object-position:center bottom}
 .board13 .fort13 .hex-clip>i{opacity:1}
 .board13 .friend13 .hex-clip:after,.board13 .enemy13 .hex-clip:after{content:'';position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0;z-index:1;background:linear-gradient(0deg,var(--ink,#05111e) 3%,#05111ef5 19%,#05111ea8 34%,transparent 50%),linear-gradient(90deg,color-mix(in srgb,var(--hue) 40%,transparent),transparent 18% 82%,color-mix(in srgb,var(--hue) 40%,transparent))}
 .board13 .hex13.lit13 .hex-clip>img.hex-art{filter:brightness(1.16) saturate(1.15)}
@@ -56,8 +56,15 @@
 .board13 .enemy13 .badge13{background:linear-gradient(165deg,#521e28fa,#1a080efc);border-color:#ffb0a0}
 .board13 .enemy13 .badge13 em{color:var(--siege-foe)}
 .board13 .enemy13 .badge13 .hpbar13 i{background:linear-gradient(90deg,#c45a55,var(--siege-foe))}
-.board13 .badge-sw{left:auto;right:62%;bottom:-28%;top:auto;text-align:left;transform:translate(-6%,0)}
-.board13 .badge-se{left:62%;right:auto;bottom:-28%;top:auto;text-align:right;transform:translate(6%,0)}
+.board13 .pill-n{position:absolute;z-index:9;top:4%;right:2%;min-width:1.7em;padding:3px 7px 4px;border-radius:999px;background:#0c2432f5;border:1.5px solid #e8c878;box-shadow:0 2px 7px #000d,inset 0 1px #fff3;color:#fff8e6;font:800 clamp(11px,2.5cqw,15px)/1 Manrope,sans-serif;letter-spacing:-.2px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}
+.board13 .enemy13 .pill-n{background:#3a141cf5;border-color:#ffb0a0;color:#ffe8e2}
+.board13 .pill-hp{position:absolute;z-index:9;left:8%;right:8%;bottom:20%;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:3px 8px 4px;border-radius:999px;background:#0c2432f5;border:1.5px solid #e8c878;box-shadow:0 2px 7px #000d,inset 0 1px #fff3;pointer-events:none}
+.board13 .pill-hp b{display:block;color:#fff8e6;font:800 clamp(10px,2.2cqw,13px)/1 Manrope,sans-serif;text-align:center;letter-spacing:-.2px;white-space:nowrap;text-shadow:0 1px 2px #000}
+.board13 .pill-hpbar{display:block;height:4px;border-radius:99px;overflow:hidden;background:#050b10;box-shadow:inset 0 0 0 1px #fff3}
+.board13 .pill-hpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#50ba94,var(--siege-hp))}
+.board13 .enemy13 .pill-hp{background:#3a141cf5;border-color:#ffb0a0}
+.board13 .enemy13 .pill-hp b{color:#ffe8e2}
+.board13 .enemy13 .pill-hpbar i{background:linear-gradient(90deg,#c45a55,var(--siege-foe))}
 .board13 .badge-n{left:50%;right:auto;top:auto;bottom:-32%;transform:translate(-50%,0);text-align:center;min-width:5em;padding:7px 12px;background:linear-gradient(165deg,#6a4a1afa,#2a1a0afc);border-color:#ffe39a;box-shadow:0 4px 16px #000d,0 0 0 1px #e2c07a55}
 .board13 .fort13{z-index:5}
 .board13 .badge-n b{color:#ffe39a;font-size:clamp(12px,2.5cqw,16px);letter-spacing:.08em;text-transform:uppercase}
