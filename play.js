@@ -26,7 +26,7 @@ function board(){let u=active(),acts=F.setup?[]:available(),i=F.i,p=F.preview;le
  let castle=F.castle,rockIdx=0,coverIdx=0;
  let field=join(cells.map(x=>{let v=at(x),a=acts.find(a=>a.pos===x),node=F.nodes.includes(x),isCastle=x===castle,rock=F.rocks.includes(x)&&!isCastle,cover=F.cover.includes(x)&&!node&&!isCastle,mark=node?['','✦','☼','≈','⚑','✧','♦'][i]:'',name=v?unitName(v)+' · '+count(v)+' · '+v.hp+' HP':isCastle?'Замок · '+L[i].name:node?nodeName[i]:rock?'Преграда':cover?'Укрытие':'Клетка '+(x+1),label=name+(a?' · '+forecast(a):''),badge='';
   let art='';
-  if(v){art=`<img class="hex-art" draggable="false" src="ui/hex-${U[v.k].icon}.webp" alt="">`;badge=`<span class="pill-n">×${count(v)}${v.shield?' ◈':''}</span><span class="pill-hp"><b>${v.hp} HP</b><span class="pill-hpbar"><i style="width:${Math.max(8,100*v.hp/v.max)}%"></i></span></span>`}
+  if(v){art=`<img class="hex-art" draggable="false" src="ui/hex-${U[v.k].icon}.webp" alt="">`;badge=`<span class="pill-n">×${count(v)}${v.shield?' ◈':''}</span><span class="pill-hp">${v.hp} HP</span>`}
   else if(isCastle){art=`<img class="fort-art" draggable="false" src="ui/fort-${L[i].icon}.webp" alt="">`;badge=`<span class="badge13 badge-n"><b>Замок</b></span>`}
   else if(rock){let t=[i,(i+2)%7,(i+5)%7][rockIdx++%3];art=`<img class="terrain-art" draggable="false" src="assets/terrain-${t}.png" alt="">`}
   else if(cover){let t=[(i+3)%7,(i+4)%7,(i+1)%7][coverIdx++%3];art=`<img class="terrain-art cover-art" draggable="false" src="assets/terrain-${t}.png" alt="">`}
