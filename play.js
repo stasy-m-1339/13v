@@ -4,7 +4,8 @@ function cleanBadge(){if(!F||!['duel','siege','train'].includes(F.type))return '
 const siegeLand=['meadow','library','forest','lake','mountain','magic','chaos'];
 function duelFace(src,foe){return `<span class="duel-face${foe?' foe':''}"><img src="${src}" alt=""></span>`}
 const duelTool=(icon,label,action)=>`<button class="duel-tool" onclick="${action}" title="${label}" aria-label="${label}">${ico(icon)}</button>`;
-function combatBar(content,foot,tools=''){let i=F.i,foe=`ui/duel-${i===6?'chaos':U[boss(i).base].icon}.webp`,lives=Math.max(0,F.lives),pct=Math.max(0,Math.min(100,100*F.hp/F.max));
+const duelFoe=['goblin-chief','goblin-scribe','forest','water','giant','rogue','chaos'];
+function combatBar(content,foot,tools=''){let i=F.i,foe=`ui/duel-${duelFoe[i]}.webp`,lives=Math.max(0,F.lives),pct=Math.max(0,Math.min(100,100*F.hp/F.max));
  return `<div class="duel-meta"><b${S.name.length>18?` class="longname" title="${esc(S.name)}"`:''}>${esc(S.name)}</b><span class="duel-vitals hearts" aria-label="Сердца: ${lives}">${'♥'.repeat(lives)}</span></div><div class="duel-meta foe"><b>${boss(i).name}</b><span class="duel-vitals"><span class="duel-meter" role="meter" aria-valuemin="0" aria-valuemax="${F.max}" aria-valuenow="${F.hp}"><i style="width:${pct}%"></i></span><em>${F.hp}/${F.max}</em></span></div>${duelFace('ui/duel-hero.webp')}${duelFace(foe,true)}<div class="duel-body"><div class="duel-info">${cleanBadge()}<p class="duel-rule${i===6?' phase13':''}">${i===6?(F.hp>60?'I · Зеркало':F.hp>30?'II · Буря':'III · Хаос'):rules[i]}</p></div><div class="duel-main">${content}</div>${tools?`<div class="duel-tools">${tools}</div>`:''}</div><div class="duel-foot">${foot}</div>`}
 const duelToneNames={clean:'Верно без подсказки',hint1:'Верно с одной подсказкой',hint2:'Верно с подсказками',miss:'Ошибка'};
 function duelDots(){let turns=[];for(let r of F.log){let t=r.second&&turns.at(-1)||{rows:[]};if(!t.rows.length)turns.push(t);t.rows.push(r)}
