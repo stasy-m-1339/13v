@@ -125,10 +125,10 @@ body.tiny13 .tiles{grid-template-columns:minmax(0,1fr)}body.tiny13 .main-menu{he
 .duel13 .duel-meta b{color:var(--pale);font:600 21px/1.2 var(--serif);text-wrap:balance;max-width:100%}
 body .duel13 .duel-meta b.longname{font-size:16px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .duel13 .duel-vitals{display:flex;align-items:center;justify-content:center;gap:10px;min-height:20px;max-width:100%;font:600 17px/20px var(--serif)}
-.duel13 .hearts{color:#ff9b93;letter-spacing:3px;margin-right:-3px}
+.duel13 .hearts{color:#cbb892;letter-spacing:3px;margin-right:-3px}
 .duel13 .duel-meter{display:block;flex:0 1 132px;width:132px;min-width:36px;height:9px;border-radius:99px;overflow:hidden;background:#07141c;box-shadow:inset 0 0 0 1px #c9a56a77}
-.duel13 .duel-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c45d62,#f0a090)}
-.duel13 .duel-vitals em{font:inherit;color:#f0c2b8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.duel13 .duel-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7d58,#cbb892)}
+.duel13 .duel-vitals em{font:inherit;color:#e4d7bc;font-variant-numeric:tabular-nums;white-space:nowrap}
 .duel13>.duel-face{position:relative;grid-row:2;grid-column:1;align-self:start;justify-self:center;display:block;width:var(--face);aspect-ratio:5/8;border-radius:3%/1.9%;background:#0b1a30;box-shadow:0 8px 22px #0008}
 .duel13>.duel-face.foe{grid-column:3}
 .duel13 .duel-face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
