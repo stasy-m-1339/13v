@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -18 272 420" width="272" height="420">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa6d6"/><stop offset=".5" stop-color="#7489c0"/><stop offset="1" stop-color="#6277ad"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".45" stop-color="#5fd8ff"/><stop offset="1" stop-color="#1d78d8"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#6fdcff" stop-opacity=".85"/><stop offset=".35" stop-color="#3fb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#2a8cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#7fd8ff" stop-opacity="0"/><stop offset=".5" stop-color="#b5f1ff"/><stop offset="1" stop-color="#7fd8ff" stop-opacity="0"/></linearGradient>
+<style>.ln{fill:none;stroke:#8499cc;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.band{fill:#0c1a38;fill-opacity:.8}.ln .dot{fill:#9fb3e0;stroke:none}</style>
+<g id="c">
+<path class="band" d="M0 46 C3 40 4 34 7 29 C12 24 12 18 9 14 C9 11 10 10 12 10 L0 0 Z"/>
+<g class="ln">
+<path d="M1 48 C3.5 41 3.5 34 7.5 29 C12.5 23 12.5 18 9.5 14.5"/>
+<path d="M1.5 27 C6 26 8.5 22 6.5 19 C5 17 2.5 18.5 3.8 20.5"/>
+<path d="M10 22.5 C7 22 6.5 25 8.3 26"/>
+<path d="M1.5 38 C4 37 5 34 3.6 32.5"/>
+<circle cx="4" cy="14" r="1.1" class="dot"/>
+</g><g transform="matrix(0 1 1 0 0 0)">
+<path class="band" d="M0 46 C3 40 4 34 7 29 C12 24 12 18 9 14 C9 11 10 10 12 10 L0 0 Z"/>
+<g class="ln">
+<path d="M1 48 C3.5 41 3.5 34 7.5 29 C12.5 23 12.5 18 9.5 14.5"/>
+<path d="M1.5 27 C6 26 8.5 22 6.5 19 C5 17 2.5 18.5 3.8 20.5"/>
+<path d="M10 22.5 C7 22 6.5 25 8.3 26"/>
+<path d="M1.5 38 C4 37 5 34 3.6 32.5"/>
+<circle cx="4" cy="14" r="1.1" class="dot"/>
+</g></g>
+<path class="band" d="M0 0 H14 C11 4 11 8 9.5 9.5 C8 11 4 11 0 14 Z"/>
+<g class="ln"><path d="M9.6 14.5 C6.5 14.5 5.5 11 8 9.3" /><path transform="matrix(0 1 1 0 0 0)" d="M9.6 14.5 C6.5 14.5 5.5 11 8 9.3"/>
+<path d="M3.5 8.5 C2 5 5 2 8.5 3.5 C11 5 10.5 10.5 9 9" transform="translate(.3 .3)"/><circle cx="6.4" cy="6.4" r="1.5" class="dot"/></g></g>
+</defs>
+<use href="#c" transform="scale(1.15)"/>
+<use href="#c" transform="matrix(-1.15 0 0 1.15 240 0)"/>
+<use href="#c" transform="matrix(1.15 0 0 -.9 0 384)"/>
+<use href="#c" transform="matrix(-1.15 0 0 -.9 240 384)"/>
+<rect x="0" y="0" width="240" height="384" rx="7" fill="none" stroke="#050c1c" stroke-opacity=".6" stroke-width="5"/>
+<rect x="0" y="0" width="240" height="384" rx="7" fill="none" stroke="url(#g)" stroke-width="2.8"/>
+<rect x="50.0" y="-1.4" width="140" height="2.8" fill="url(#hl)"/>
+<g transform="translate(120.0 0)">
+<ellipse rx="34" ry="18" fill="url(#glow)"/>
+<path d="M0 -12 L10.5 0 L0 12 L-10.5 0 Z" fill="#16305a" stroke="#9fc4ea" stroke-width="2" stroke-linejoin="round"/>
+<path d="M0 -8.6 L7.4 0 L0 8.6 L-7.4 0 Z" fill="url(#d)"/>
+<path d="M0 -8.6 L7.4 0 L0 0 Z" fill="#fff" fill-opacity=".25"/><path d="M0 8.6 L-7.4 0 L0 0 Z" fill="#0a3c90" fill-opacity=".3"/>
+<path d="M0 -4 L3 0 L0 4 L-3 0 Z" fill="#f2feff" fill-opacity=".85"/>
+</g>
+</svg>
