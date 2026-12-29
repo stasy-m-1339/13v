@@ -173,7 +173,7 @@ body .duel13 .duel-tools:has(>button:nth-child(4)) button:not(.duel-tool){font-s
 .duel13 .duel-body:has(.duel-tools>button:nth-child(4)) .sum13.long13{font-size:23px}
 .duel13>.duel-foot{position:relative;grid-row:3;grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;min-height:78px;margin-top:18px;padding-top:20px;min-width:0}
 .duel13>.duel-foot:before{content:"";position:absolute;top:0;left:50%;width:min(420px,70%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#c9a56a99 20% 80%,transparent)}
-.ask13 .sum13 .eq13,.ask13 .hint13 .eq13,.ask13 .sum13 .eqop,.ask13 .hint13 .eqop{white-space:nowrap}
+.ask13 .sum13 .eq13,.ask13 .hint13 .eq13{white-space:nowrap}
 .ask13 .sum13 .askline,.ask13 .hint13 .askline{display:block;margin-top:.28em}
 .ask13.duel13 .choices13{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:16px}
 .ask13.duel13 .choices13 button{min-height:58px;font-size:28px;padding:4px;white-space:nowrap}
