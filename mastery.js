@@ -4,7 +4,7 @@ const marks=p=>'★'.repeat(stars(p))+'☆'.repeat(3-stars(p)),rankName=p=>['О�
 const skillPct=p=>{let t=stat(p);if(!t.solo)return 0;return Math.round(100*sum(t.recent.length?t.recent:Array(t.solo).fill(t.right/t.solo))/Math.max(1,t.recent.length||t.solo))};
 function gainMR(x){let before=S.mr;S.mr=Math.min(maxMR(),S.mr+x);return S.mr-before}
 function record(q,ok,input,auto=false){let {p,fact,form,answer}=q,t=stat(p),now=Date.now(),solo=!auto&&!q.help&&!q.retry&&form!=='support',clean=solo&&ok,wasWeak=weak(p),grade=t.rank,msg=[];
- let row={p,date:now,fact,form,task:q.title,answer,input,ok,auto,solo,hint:!!q.help,second:!!q.retry,mode:q.choices.length?'Выбор':'Ввод',seconds:Math.round(q.ms/100)/10,solution:q.solution};F.log.push(row);if(auto)return {clean:false,msg:[]};
+ let row={p,date:now,fact,form,task:q.title,answer,input,ok,auto,solo,hint:!!q.help,hints:q.help||0,gaveUp:!!F.drop,second:!!q.retry,mode:q.choices.length?'Выбор':'Ввод',seconds:Math.round(q.ms/100)/10,solution:q.solution};F.log.push(row);if(auto)return {clean:false,msg:[]};
  S.history.push(row);if(S.history.length>4500)S.history.shift();unique(S.read,p);t.n++;t.ok+=+ok;t.hints+=+!!q.help;t.fixed+=+(ok&&!!q.retry);
  if(solo){t.solo++;t.recent.push(+ok);if(t.recent.length>10)t.recent.shift();if(clean){t.right++;t.miss=0;if(!t.rank&&t.right>=3)t.rank=1;if(t.rank<2&&t.recent.length===10&&sum(t.recent)>=opt().target){t.rank=2;t.since=now;t.known=t.known.slice(-4);t.later=[]}
  if(t.rank===2&&now-t.since>=86400000&&!t.known.includes(fact)&&!t.later.some(x=>x.fact===fact)){t.later.push({fact,form});if(new Set(t.later.map(x=>x.form)).size>=2)t.rank=3}

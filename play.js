@@ -1,11 +1,17 @@
 "use strict";
 const actionName=a=>({defend:'Защита',attack:'Атака',heal:'Лечение',move:'Перейти',node:nodeName[F.i],duel:'Дуэль'})[a.type]||titleRun(F.type);
-function cleanBadge(){if(!F||!['duel','siege','train'].includes(F.type))return '';let need=Math.ceil((opt().target/10)*Math.max(1,F.n||1));return `<p class="clean13">Чистых в сессии: <b>${F.clean||0}</b> / ${F.n||0}${F.type==='train'?` · зачёт ${opt().target}/10 (${Math.round(100*opt().target/10)}%)`:''}</p>`}
+function cleanBadge(){if(!F||!['duel','siege','train'].includes(F.type))return '';let need=Math.ceil((opt().target/10)*Math.max(1,F.n||1));return F.type==='duel'?duelDots():`<p class="clean13">Чистых в сессии: <b>${F.clean||0}</b> / ${F.n||0}${F.type==='train'?` · зачёт ${opt().target}/10 (${Math.round(100*opt().target/10)}%)`:''}</p>`}
 const siegeLand=['meadow','library','forest','lake','mountain','magic','chaos'];
 function duelFace(src,foe){return `<span class="duel-face${foe?' foe':''}"><img src="${src}" alt=""></span>`}
 const duelTool=(icon,label,action)=>`<button class="duel-tool" onclick="${action}" title="${label}" aria-label="${label}">${ico(icon)}</button>`;
 function combatBar(content,foot,tools=''){let i=F.i,foe=`ui/duel-${i===6?'chaos':U[boss(i).base].icon}.webp`,lives=Math.max(0,F.lives),pct=Math.max(0,Math.min(100,100*F.hp/F.max));
  return `<div class="duel-meta"><b${S.name.length>18?` class="longname" title="${esc(S.name)}"`:''}>${esc(S.name)}</b><span class="duel-vitals hearts" aria-label="Сердца: ${lives}">${'♥'.repeat(lives)}</span></div><div class="duel-meta foe"><b>${boss(i).name}</b><span class="duel-vitals"><span class="duel-meter" role="meter" aria-valuemin="0" aria-valuemax="${F.max}" aria-valuenow="${F.hp}"><i style="width:${pct}%"></i></span><em>${F.hp}/${F.max}</em></span></div>${duelFace('ui/duel-hero.webp')}${duelFace(foe,true)}<div class="duel-body"><div class="duel-info"><p class="duel-rule">${i===6?(F.hp>60?'I · Зеркало':F.hp>30?'II · Буря':'III · Хаос'):rules[i]}</p>${cleanBadge()}</div><div class="duel-main">${content}</div>${tools?`<div class="duel-tools">${tools}</div>`:''}</div><div class="duel-foot">${foot}</div>`}
+const duelToneNames={clean:'Верно без подсказки',hint1:'Верно с одной подсказкой',hint2:'Верно с подсказками',miss:'Ошибка'};
+function duelDots(){let turns=[];for(let r of F.log){let t=r.second&&turns.at(-1)||{rows:[]};if(!t.rows.length)turns.push(t);t.rows.push(r)}
+ let live=!!(F.q||F.miss);if(live)turns.push({rows:[]});
+ let used=turns.slice(0,Math.max(10,turns.length)).map(t=>t.rows.length&&t.rows.every(r=>r.settled)?t.rows[0].tone:'');
+ let said=t=>!t.rows.length?'ещё не сыгран':!t.rows[0].settled?'идёт сейчас':(t.rows[0].tone==='miss'&&t.rows.some(r=>r.gaveUp)?'Брошен после паузы':duelToneNames[t.rows[0].tone]);
+ return `<div class="duel-dots" role="img" aria-label="Ходы дуэли: ${turns.map(said).join('; ')}"><span>${used.map((c,k)=>`<i class="${c}${live&&k===turns.length-1?' now':''}"></i>`).join('')}</span></div>`}
 function timerBlock(q){if(q.paused)return '';let grow=q.grow,ms=q.ms||0,pct=grow?Math.min(100,100*ms/(q.limit*1000)):Math.max(0,100*(1-ms/(q.limit*1000)));
  let label=grow?(ms/1000).toFixed(1)+' с ↑':Math.max(0,Math.ceil(q.limit-ms/1000))+' с';
  return `<div class="timer13"><b id="clock13">${label}</b><div class="timer-track ${grow?'grow13':'shrink13'}"><i id="q-progress" style="width:${pct}%;background:${grow?'#6fd6a2':'#ff7164'}"></i></div></div>`}
