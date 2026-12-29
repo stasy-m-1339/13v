@@ -33,10 +33,10 @@ function answer13(val,auto=false){let q=F?.q;if(!q||page!=='run'||!$('#overlay')
  let ok=val===q.answer,info=record(q,ok,val,auto);if(F.drop)info.msg.unshift('Пример брошен во время паузы. Засчитан как промах.');
  // School: mandatory explain → similar. Duel/siege: soft second chance.
  if(!ok&&!q.retry&&!auto&&!F.drop&&((F.type==='train')||(['duel','siege'].includes(F.type)&&F.count!==0))){
-  F.miss={p:q.p,fact:q.fact,input:val,answer:q.answer,solution:q.solution,why:q.why,schoolLoop:F.type==='train'};F.q=null;Sound.effect('bad');return commit()}
+  F.miss={p:q.p,fact:q.fact,input:val,answer:q.answer,solution:q.solution,why:q.why,labels:q.engine?.labels,schoolLoop:F.type==='train'};F.q=null;Sound.effect('bad');return commit()}
  settle(q,ok,info,auto)}
 function retry13(yes){if(!F?.miss)return;let m=F.miss;F.miss=null;if(yes)ask(F.action,{p:m.p,form:'direct',fact:m.fact,schoolLoop:!!m.schoolLoop});else settle(m,false,{msg:[],clean:false},false)}
-function settle(q,ok,info,auto){let row=F.log.at(-1),text=applyAction(q,ok,info.clean,auto);row.result=text;F.n++;F.correct+=+ok;F.clean+=+info.clean;let tone=!ok||F.drop?'miss':!info.clean?q.help===1&&!q.retry?'hint1':'hint2':'clean';F.log.filter(r=>!r.settled).forEach(r=>{r.settled=true;r.tone=tone});F.drop=false;F.q=null;F.receipt={text,msg:info.msg,ok,input:row.input,answer:row.answer,solution:row.solution};event13(text);Sound.effect(ok?'good':'bad');commit()}
+function settle(q,ok,info,auto){let row=F.log.at(-1),text=applyAction(q,ok,info.clean,auto);row.result=text;F.n++;F.correct+=+ok;F.clean+=+info.clean;let tone=!ok||F.drop?'miss':!info.clean?q.help===1&&!q.retry?'hint1':'hint2':'clean';F.log.filter(r=>!r.settled).forEach(r=>{r.settled=true;r.tone=tone});F.drop=false;F.q=null;F.receipt={text,msg:info.msg,ok,input:row.input,answer:row.answer,solution:row.solution,labels:q.engine?.labels};event13(text);Sound.effect(ok?'good':'bad');commit()}
 function resumeDuel(){if(F?.type!=='duel'||page!=='run'||F.receipt)return closePop();let q=F.q,m=F.miss;$('#overlay').hidden=true;closePop();if(m)return retry13(false);if(q){F.drop=true;answer13(null)}}
 function hint13(){freeze();let q=F.q;if(!q||q.help>=3)return;q.help++;q.paused=true;commit()}
 function rune(){if(!wear(6)||F.rune||F.type==='exam')return;F.rune=true;answer13(F.q.answer,true)}
