@@ -137,8 +137,8 @@ body .duel13 .duel-meta b.longname{font-size:16px;white-space:nowrap;text-overfl
 .duel13 .duel-info{padding-top:3px}
 .duel13 .duel-rule{margin:0;color:#e2cc9c;font:600 16px/1.35 Manrope,sans-serif;text-wrap:balance}
 .ask13.duel13 .duel-dots{display:flex;justify-content:center;align-items:center;min-height:13px;margin:12px 0 0}
-.duel13 .duel-dots span{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:260px}
-.duel13 .duel-dots i{width:7px;height:7px;border-radius:50%;background:#1b3a46;box-shadow:0 0 5px #7ea0aa77}
+.duel13 .duel-dots span{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;max-width:260px}
+.duel13 .duel-dots i{width:5.5px;height:5.5px;border-radius:50%;background:#1b3a46;box-shadow:0 0 5px #7ea0aa88}
 .duel13 .duel-dots i.clean{background:#5dce8a;box-shadow:0 0 4px 1px #5dce8a,0 0 9px #5dce8acc}
 .duel13 .duel-dots i.hint1{background:#efd36a;box-shadow:0 0 4px 1px #efd36a,0 0 9px #efd36acc}
 .duel13 .duel-dots i.hint2{background:#f0a04a;box-shadow:0 0 4px 1px #f0a04a,0 0 9px #f0a04acc}
