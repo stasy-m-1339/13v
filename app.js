@@ -1,6 +1,6 @@
 "use strict";
 let stamp=0,lastPanel='',returnFocus=null;
-function fit13(){let width=window.innerWidth/(opt().scale/100),body=document.body;body.style.zoom=opt().scale/100;body.classList.toggle('stack13',width<=920);body.classList.toggle('tiny13',width<=620)}
+function fit13(){let width=window.innerWidth/(opt().scale/100),body=document.body;body.style.zoom=opt().scale/100;body.style.setProperty('--zoom',opt().scale/100);body.classList.toggle('stack13',width<=920);body.classList.toggle('tiny13',width<=620)}
 window.addEventListener('resize',fit13);
 function resumeClock(){let id=++stamp;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id===stamp&&page==='run'&&F?.q&&!F.q.paused&&!document.hidden&&$('#overlay').hidden&&!tick){tick=performance.now();clock()}}))}
 function pop(title,s){freeze();if($('#overlay').hidden)returnFocus=document.activeElement;$('#app').inert=true;let el=$('#overlay');el.innerHTML=`<div class="modal" role="dialog" aria-label="${esc(title)}"><div class="modal-head"><h2>${esc(title)}</h2>${btn('Закрыть','closePop()','small')}</div>${s}</div>`;el.hidden=false;el.scrollTop=0;el.querySelector('.modal-head button').focus({preventScroll:true})}
