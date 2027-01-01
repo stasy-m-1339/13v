@@ -35,9 +35,17 @@
 .board13 .rock13{--edge:#65747a;--tile:linear-gradient(#374450ee,#172634f0)}
 .board13 .cover13{--edge:#7a9a82;--tile:linear-gradient(150deg,#2f4f44ee,#1a322cee)}
 .board13 .fort13{--edge:#e2c07a;--tile:radial-gradient(ellipse at 50% 35%,#c9a265cc,#3a2a18ee)}
-.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled)){outline:0}
-.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled)) .hex-clip{box-shadow:0 0 0 2px #ffe39a,0 0 10px #ffe39a88}
-.board13 .hex13:is(.attack,.heal,.node13,.lit13,:focus-visible,:hover) .hex-clip>i{inset:4px}
+.board13 button.hex13:not(.tactical-hex),
+.board13 button.hex13:not(.tactical-hex):hover:enabled,
+.board13 button.hex13:not(.tactical-hex):focus,
+.board13 button.hex13:not(.tactical-hex):focus-visible{background:transparent;border:0;border-color:transparent;box-shadow:none;transform:none;outline:0;color:#ffefc0}
+.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled),.aim13){outline:0}
+.board13 .hex13:is(.lit13,:focus-visible,:hover:not(:disabled),.aim13) .hex-clip{box-shadow:none;filter:drop-shadow(0 0 1px #ffe39a) drop-shadow(0 0 5px #ffe39acc);--edge:#ffe39a}
+.board13 .hex13:is(.attack,.heal,.node13,.lit13,:focus-visible,:hover,.aim13) .hex-clip>i{inset:4px}
+.board13 .hex-path13{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}
+.board13 .hex-path13 .hex-path-shadow{fill:none;stroke:#1a1208;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.board13 .hex-path13 .hex-path-line{fill:none;stroke:#ffe44c;stroke-width:.62;stroke-dasharray:1.35 1.05;stroke-linecap:round;stroke-linejoin:round}
+.board13 .hex-path13 .hex-path-node{fill:#fff6a2;stroke:#ffcf34;stroke-width:.28}
 /* Fit как в 11v duel.css + expedition.css: img на весь гекс, object-fit:fill */
 .board13 .hex-clip>img.hex-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;border:0;box-shadow:none;border-radius:0;background:none;pointer-events:none;mask:none;transform:none;opacity:1;z-index:0}
 .board13 .hex-clip>img.terrain-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;border:0;border-radius:0;box-shadow:none;background:none;transform:none;mask:none;clip-path:var(--hex);-webkit-clip-path:var(--hex);pointer-events:none;filter:none;z-index:0}
