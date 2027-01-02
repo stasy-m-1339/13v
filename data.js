@@ -111,7 +111,7 @@ Data.perks=[null,null,
  [['breath','Второе дыхание','Раз за бой восстанови 20% здоровья группы'],['pupil','Ученик','+2 MR за чистое решение']],
  [['tactics','Тактик','Всем отрядам +1 к движению'],['endure','Стойкость','Входящий урон −1']],
  [['art','Артефактор','Эффект Щита и Часов +50%'],['master','Магистр','Два заклинания за раунд вместо одного']],
- [['heart','Сердце льва','Здоровье каждого бойца +2'],['notes','Летописец','Чистое решение даёт ещё 1 золота']],
+ [['heart','Сердце льва','Здоровье каждого бойца +2'],['notes','Летописец','Чистое решение даёт ещё 🪙 1']],
  [['range','Зоркий глаз','Дальность лучников +1'],['recall','Повторение','Ещё 2 MR за чистый ответ по слабой теме']],
  [['spark','Искра','Урон магов +2'],['rhythm','Ритм','Чистый ответ с таймером: ещё 2 MR']],
  [['march','Поход','Движение всех отрядов +1'],['scholar','Исследователь','Чистый ответ: +1 опыт']],
@@ -285,6 +285,7 @@ const defaults={
   ]
 };
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),icon=i=>`assets/icon-${i}.png`;
+const coin13='🪙',goldUI=(n,plus=false)=>coin13+' '+(plus&&+n>=0?'+':'')+n,goldText=s=>esc(String(s).replace(/([+]?\d+)\s*зол\.?/g,coin13+' $1'));
 const Store={get(k,d){try{return JSON.parse(localStorage.getItem('counter-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('counter-'+k,JSON.stringify(v))}catch{toast('Браузер запретил сохранение. Разрешите локальное хранилище.')}}};
 function positionToast(){const el=$('#toast'),field=$('.tactical-viewport');el.classList.toggle('combat-toast',!!field);if(field){const rect=field.getBoundingClientRect();el.style.top=(rect.top+12)+'px';el.style.left=(rect.left+rect.width/2)+'px';el.style.maxWidth=Math.max(200,rect.width-32)+'px'}else{el.style.top='';el.style.left='';el.style.maxWidth=''}}
 function toast(s){positionToast();$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3500)}

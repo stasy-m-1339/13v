@@ -10,8 +10,8 @@ function record(q,ok,input,auto=false){let {p,fact,form,answer}=q,t=stat(p),now=
  if(t.rank===2&&now-t.since>=86400000&&!t.known.includes(fact)&&!t.later.some(x=>x.fact===fact)){t.later.push({fact,form});if(new Set(t.later.map(x=>x.form)).size>=2)t.rank=3}
  if(t.rank<2||t.since===now){t.known.push(fact);if(t.known.length>5)t.known.shift()}t.due=t.rank===2?t.since+86400000:now+[3600000,14400000,86400000,259200000][t.rank]}
  else{t.miss++;t.due=now;F.repeat=p}}
- if(clean){let mr=gainMR(3+2*has('pupil')+2*(wasWeak&&has('recall'))+2*(opt().speed>0&&has('rhythm'))+3*has('sage')+3*(wear(3)&&[11,22].includes(p))+2*(wear(11)&&p>=7&&p<=10));let gold=1+Number(has('notes'));S.gold+=gold;S.xp+=Number(has('scholar'));msg.push(`+${gold} зол.`,mr?'+'+mr+' MR':'Запас MR полон')}
- if(t.rank>grade){let g=[0,5,15,30][t.rank];S.gold+=g;S.xp+=5;msg.push(`§${p} · ${rankName(p)}! +${g} зол., +5 опыта`)}msg.push(...discoveries());return {clean,msg}}
+ if(clean){let mr=gainMR(3+2*has('pupil')+2*(wasWeak&&has('recall'))+2*(opt().speed>0&&has('rhythm'))+3*has('sage')+3*(wear(3)&&[11,22].includes(p))+2*(wear(11)&&p>=7&&p<=10));let gold=1+Number(has('notes'));S.gold+=gold;S.xp+=Number(has('scholar'));msg.push(goldUI(gold,true),mr?'+'+mr+' MR':'Запас MR полон')}
+ if(t.rank>grade){let g=[0,5,15,30][t.rank];S.gold+=g;S.xp+=5;msg.push(`§${p} · ${rankName(p)}! ${goldUI(g,true)}, +5 опыта`)}msg.push(...discoveries());return {clean,msg}}
 const transferForms=['inverse','story','error','reverse','estimate','method'];
 function avoidFacts(p,retry){const t=stat(p),out=new Set([retry?.fact,F?.log?.at(-1)?.fact,...(t.known||[]),...(t.later||[]).map(x=>x.fact)].filter(Boolean));
  (F?.log||[]).slice(-16).forEach(l=>{if(l.p===p)out.add(l.fact)});return out}
