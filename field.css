@@ -230,3 +230,11 @@ body.tiny13 .ask13.duel13 .choices13 button{font-size:21px;min-height:46px}
 body.tiny13 .ask13.duel13 .duel-foot form{flex-wrap:wrap;gap:10px}
 body.tiny13 .ask13.duel13 #ans13{width:5em;height:48px;font-size:26px}
 body.tiny13 .ask13.duel13 .duel-foot form button{min-height:48px;padding:6px 16px}
+.ask13.duel13 .turn13{margin:0;gap:10px}
+.ask13.duel13 .turn13 h2{margin:0;font-size:34px}
+.ask13.duel13 .turn13 .outcome13{max-width:18ch;font-size:24px}
+.ask13.duel13 .duel-main:has(.turn13){padding:10px 0}
+body.stack13 .ask13.duel13 .turn13 h2{font-size:28px}
+body.stack13 .ask13.duel13 .turn13 .outcome13{font-size:20px}
+body.tiny13 .ask13.duel13 .turn13 h2{font-size:24px}
+body.tiny13 .ask13.duel13 .turn13 .outcome13{font-size:18px}
