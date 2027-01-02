@@ -29,3 +29,16 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 2%}n
 .skill13{border:1px solid #3a5a6a55;border-radius:10px;padding:10px;background:#0c222caa}
 .skill13 .meter9{height:8px;background:#0a1c28;border-radius:99px;overflow:hidden;margin:6px 0}
 .skill13 .meter9 i{display:block;height:100%;background:linear-gradient(90deg,#5aa88a,#c9e38a)}
+.book13.result13{padding-top:clamp(16px,2.2vw,32px)}
+.book13.result13 .result-face13{width:clamp(108px,17%,156px);max-height:196px;object-fit:cover;object-position:top center;border-radius:8px}
+.book13.result13 .fort-face13{object-fit:contain;background:transparent}
+.book13.result13 .result-kicker13{margin:0 0 6px;color:var(--gold);font-size:14px;letter-spacing:.04em}
+.book13.result13 h1{margin:0 0 8px;font-size:clamp(30px,3.4vw,44px)}
+.book13.result13 .result-story13{margin:0 0 16px;color:var(--pale);max-width:42ch}
+.book13.result13 h2{margin:14px 0 6px;font-size:15px;letter-spacing:.06em;color:var(--gold);font-weight:700}
+.book13.result13 .result-changed13{margin:0 0 4px;padding:0;list-style:none}
+.book13.result13 .result-changed13 li{margin:0 0 4px;color:var(--pale)}
+.book13.result13 .result-changed13 li:before{content:'✦';color:var(--gold);margin-right:8px}
+.book13.result13 .result-loot13{margin:0;color:var(--gold);font-weight:700;font-size:clamp(18px,1.6vw,22px)}
+.book13.result13 .result-score13{margin:6px 0 0;color:var(--muted);font-size:15px}
+.book13.result13 .row{margin-top:18px}
