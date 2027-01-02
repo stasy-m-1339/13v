@@ -21,7 +21,7 @@ const Data={units:{
     "icon": 4
   },
   "gobarch": {
-    "name": "Гоблин-лучник",
+    "name": "Гоблин-писец",
     "icon": 5
   },
   "orc": {
@@ -76,21 +76,21 @@ const Data={units:{
     "icon": 14,
     "topic": "Рядом с десяткой",
     "source": "§§ 20–21",
-    "lesson": "На 9: n × 10 − n. На 11: n × 10 + n. 62 × 9 = 620 − 62 = 558. 87 × 11 = 870 + 87 = 957."
+    "lesson": "На 9: n × 10 − n. На 11: n × 10 + n. 62 × 9 = 620 − 62 = 558. 87 × 11 = 870 + 87 = 957. В бою следи за эхом: иногда к произведению на 9 прибавляют маленькую добавку."
   },
   {
     "name": "Долина Магии",
     "icon": 15,
-    "topic": "Квадраты с последней цифрой 5",
-    "source": "§§ 25–26",
-    "lesson": "Для числа x5 умножь число десятков x на x + 1, затем умножь на 100 и прибавь 25. 85² = 8 × 9 × 100 + 25 = 7225."
+    "topic": "Квадраты и соседние формулы",
+    "source": "§§ 25–28",
+    "lesson": "Для числа x5 умножь число десятков x на x + 1, затем умножь на 100 и прибавь 25. 85² = 8 × 9 × 100 + 25 = 7225. Соседний квадрат: (n + 1)² = n² + 2n + 1. Квадрат около круглого: (a − b)² = a² − 2ab + b²."
   },
   {
     "name": "Цитадель Хаоса",
     "icon": 16,
     "topic": "Все секреты Магистра",
     "source": "§§ 13–19, 23–24, 29–30",
-    "lesson": "15 = 10 + 5; 125 = 100 + 25; 75 = 100 × 3/4. (a + b)(a − b) = a² − b². Запомни: 37 × 3 = 111 и 7 × 11 × 13 = 1001. Перед боем перечитай расширенные приёмы в Дневнике."
+    "lesson": "1½, 1¼, 2½, ¾; 15 = 10 + 5; 125 = 100 + 25; 75 = 100 × 3/4; деление на 1½ и 15. (a + b)(a − b) = a² − b². Запомни: 37 × 3 = 111 и 7 × 11 × 13 = 1001. Перед боем перечитай расширенные приёмы в Дневнике."
   }
 ],modes:{pick5:{choices:5}}};
 const RNG = class {constructor(seed=Date.now()){this.s=seed>>>0||1} next(){let t=this.s+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296} int(a,b){return a+Math.floor(this.next()*(b-a+1))} pick(a){return a[this.int(0,a.length-1)]}};
@@ -111,7 +111,7 @@ Data.perks=[null,null,
  [['breath','Второе дыхание','Раз за бой восстанови 20% здоровья группы'],['pupil','Ученик','+2 MR за чистое решение']],
  [['tactics','Тактик','Всем отрядам +1 к движению'],['endure','Стойкость','Входящий урон −1']],
  [['art','Артефактор','Эффект Щита и Часов +50%'],['master','Магистр','Два заклинания за раунд вместо одного']],
- [['heart','Сердце льва','Здоровье каждого бойца +2'],['notes','Летописец','Чистое решение даёт ещё 1 золота']],
+ [['heart','Сердце льва','Здоровье каждого бойца +2'],['notes','Летописец','Чистое решение даёт ещё 🪙 1']],
  [['range','Зоркий глаз','Дальность лучников +1'],['recall','Повторение','Ещё 2 MR за чистый ответ по слабой теме']],
  [['spark','Искра','Урон магов +2'],['rhythm','Ритм','Чистый ответ с таймером: ещё 2 MR']],
  [['march','Поход','Движение всех отрядов +1'],['scholar','Исследователь','Чистый ответ: +1 опыт']],
@@ -261,12 +261,12 @@ const defaults={
     ]
   ],
   "hire": {
-    "sword": 8,
-    "archer": 10,
-    "healer": 12,
-    "mage": 15
+    "sword": 12,
+    "archer": 15,
+    "healer": 18,
+    "mage": 24
   },
-  "reward": 35,
+  "reward": 24,
   "prices": [
     8,
     15,
@@ -284,7 +284,8 @@ const defaults={
     125
   ]
 };
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),icon=i=>`assets/icon-${i}.png`;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),icon=i=>i===5?'ui/duel-goblin-scribe.webp':`assets/icon-${i}.png`;
+const coin13='🪙',goldUI=(n,plus=false)=>coin13+' '+(plus&&+n>=0?'+':'')+n,goldText=s=>esc(String(s).replace(/([+]?\d+)\s*зол\.?/g,coin13+' $1'));
 const Store={get(k,d){try{return JSON.parse(localStorage.getItem('counter-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('counter-'+k,JSON.stringify(v))}catch{toast('Браузер запретил сохранение. Разрешите локальное хранилище.')}}};
 function positionToast(){const el=$('#toast'),field=$('.tactical-viewport');el.classList.toggle('combat-toast',!!field);if(field){const rect=field.getBoundingClientRect();el.style.top=(rect.top+12)+'px';el.style.left=(rect.left+rect.width/2)+'px';el.style.maxWidth=Math.max(200,rect.width-32)+'px'}else{el.style.top='';el.style.left='';el.style.maxWidth=''}}
 function toast(s){positionToast();$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
