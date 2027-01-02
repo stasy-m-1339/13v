@@ -21,7 +21,7 @@ const Data={units:{
     "icon": 4
   },
   "gobarch": {
-    "name": "Гоблин-лучник",
+    "name": "Гоблин-писец",
     "icon": 5
   },
   "orc": {
@@ -284,7 +284,7 @@ const defaults={
     125
   ]
 };
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),icon=i=>`assets/icon-${i}.png`;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),icon=i=>i===5?'ui/duel-goblin-scribe.webp':`assets/icon-${i}.png`;
 const coin13='🪙',goldUI=(n,plus=false)=>coin13+' '+(plus&&+n>=0?'+':'')+n,goldText=s=>esc(String(s).replace(/([+]?\d+)\s*зол\.?/g,coin13+' $1'));
 const Store={get(k,d){try{return JSON.parse(localStorage.getItem('counter-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('counter-'+k,JSON.stringify(v))}catch{toast('Браузер запретил сохранение. Разрешите локальное хранилище.')}}};
 function positionToast(){const el=$('#toast'),field=$('.tactical-viewport');el.classList.toggle('combat-toast',!!field);if(field){const rect=field.getBoundingClientRect();el.style.top=(rect.top+12)+'px';el.style.left=(rect.left+rect.width/2)+'px';el.style.maxWidth=Math.max(200,rect.width-32)+'px'}else{el.style.top='';el.style.left='';el.style.maxWidth=''}}

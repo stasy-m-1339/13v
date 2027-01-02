@@ -39,7 +39,7 @@ function journal(j=0){if(F?.q&&page==='run'){if(F.type==='exam')return toast('В
  else if(j===1)s=relicsPanel();
  else if(j===2)s=magicList();
  else if(j===3)s=talentsPanel();
- else if(j===4)s=join(keys.slice(4).map(k=>S.meet[k]?unitCard(k):box('◈ Неизвестный противник')))+join(L.slice(0,S.duels+1).map((l,i)=>box(`<b>${boss(i).name}</b> · ${rules[i]}`)));
+ else if(j===4)s=join(keys.slice(4).map(k=>S.meet[k]?unitCard(k):box('◈ Неизвестный противник')))+join(L.slice(0,S.duels+1).map((l,i)=>box(`${i===1?'<img class="medal" src="ui/duel-goblin-scribe.webp" alt="">':''}<b>${boss(i).name}</b> · ${rules[i]}`)));
  else if(j===5)s=join(L.map((l,i)=>box(`<h3>${l.name} ${i<S.won?'⚑':''}</h3>${aims[i]}<br>Тайник: ${S.chests.includes(i)?'✓ открыт':'3 решения без ошибок'}`)))+box('Великий Магистр: закрепи все параграфы и пройди итоговое испытание после финала.');
  else if(j===6)s=summary()+`<p>Практика и звёзды — в Школе.</p>`+group(ibt('quill','Открыть школу','school()')+btn('Подробно по параграфам','supervisor(1)','small'));
  else s=join(L.slice(0,S.won+1).map((l,i)=>box(`${pic(l.icon)}<h3>${l.name}</h3>${l.story}<p>${i<S.duels?l.guardianDefeat:''} ${i<S.won?l.siegeVictory:''}</p>`)))+(F||S.results?ibt('quill','Журнал действий','logBook()'):'');

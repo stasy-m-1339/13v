@@ -276,3 +276,7 @@ body.tiny13 .ask13.duel13 .turn13 .outcome13{font-size:18px}
 @media(max-width:920px){
   #app .realm .map img.rider13{height:48px}
 }
+/* Гоблин-писец: тот же портрет, что в дуэли */
+.board13 .hex-clip>img.hex-art[src*="duel-goblin-scribe"]{object-fit:cover;object-position:center 12%}
+img.scribe-face13{object-fit:cover;object-position:center top;border-radius:8px}
+img.token13[src*="duel-goblin-scribe"],img.medal[src*="duel-goblin-scribe"]{object-fit:cover;object-position:center top}
