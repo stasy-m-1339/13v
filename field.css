@@ -238,3 +238,41 @@ body.stack13 .ask13.duel13 .turn13 h2{font-size:28px}
 body.stack13 .ask13.duel13 .turn13 .outcome13{font-size:20px}
 body.tiny13 .ask13.duel13 .turn13 h2{font-size:24px}
 body.tiny13 .ask13.duel13 .turn13 .outcome13{font-size:18px}
+
+/* Карта: названия пунктов на самой карте, без номеров; рыцарь без квадратной рамки */
+#app .realm .map{overflow:visible}
+#app .realm .map>img:first-child{width:100%;height:100%;display:block}
+#app .realm .map button,
+#app .realm .map button:hover:not(:disabled),
+#app .realm .map button:disabled,
+#app .realm .map button.active,
+#app .realm .map button.cleared{
+  position:absolute;display:block;transform:translate(-50%,-50%);
+  width:clamp(28px,4.2%,42px);height:clamp(28px,4.2%,42px);
+  min-width:0;min-height:0;aspect-ratio:1;
+  padding:0;margin:0;border:0;border-radius:50%;background:transparent;
+  box-shadow:none;color:transparent;opacity:1;overflow:visible;
+  font-size:0;line-height:0;filter:none
+}
+#app .realm .map button:hover:not(:disabled){
+  transform:translate(-50%,-50%);
+  background:transparent;color:transparent;
+  box-shadow:0 0 0 2px #fff3c4aa
+}
+#app .realm .map button:focus-visible{
+  outline:2px solid #f3d48a;outline-offset:2px
+}
+#app .realm .map button:disabled{cursor:default;opacity:1;background:transparent;box-shadow:none}
+#app .realm .map img.rider13{
+  position:absolute;left:50%;bottom:58%;z-index:2;
+  display:block;width:auto;height:clamp(52px,7.2vw,74px);
+  max-width:none;max-height:none;
+  transform:translateX(-58%);
+  border:0;border-radius:0;background:none;box-shadow:none;
+  object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 3px 2px #2a1a0ecc) drop-shadow(0 1px 0 #1a100888);
+  pointer-events:none
+}
+@media(max-width:920px){
+  #app .realm .map img.rider13{height:48px}
+}
